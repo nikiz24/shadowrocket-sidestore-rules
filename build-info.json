@@ -1,10 +1,10 @@
 {
   "source": "https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/sr_cnip_ad.conf",
-  "upstream_build": "UTC 2026-12-09 23:03:17",
-  "upstream_sha256": "ba893708c309d5a7d248e1daeb279a4d639c43660f72135468a26c21e1eb6931",
-  "module_sha256": "acb7d84fe16b726868a99bcb339fa25370e38e292d3c01a842c36e0a4766e083",
-  "upstream_rules": 58129,
-  "module_rules": 58130,
-  "config_sha256": "2fd2ab8d68299161410d33094096311fd29d4ce932c2e4159676662d625b2d97",
-  "config_rules": 58130
+  "upstream_build": "UTC 2026-12-10 23:03:07",
+  "upstream_sha256": "d28b352688bdd707858d5cf93a44585e5148b67889e3c7bb36701b7170ec48c2",
+  "module_sha256": "d5c9e67b686b9f50f3f9467e4ebe7241331afacf19887f168d50cb44cfcb1506",
+  "upstream_rules": 58496,
+  "module_rules": 58497,
+  "config_sha256": "919443875c06d6ae9b7e7ec743e033d119023f918a3d5e7c3b4d9cd2a0931651",
+  "config_rules": 58497
 }
