@@ -11,7 +11,7 @@ UPSTREAM = "https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rul
 MODULE_NAME = "Shadowrocket-SideStore.sgmodule"
 CONFIG_NAME = "Shadowrocket-SideStore.conf"
 CONFIG_URL = "https://raw.githubusercontent.com/nikiz24/shadowrocket-sidestore-rules/main/" + CONFIG_NAME
-TUN_INCLUDED_ROUTES = "0.0.0.0/0,10.7.0.1/32"
+TUN_INCLUDED_ROUTES = "0.0.0.0/0,::/0,10.7.0.1/32"
 RULE_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "GEOIP", "FINAL"}
 
 
@@ -50,15 +50,16 @@ def build(text, *, full_config=False):
     upstream_build = upstream_build[1] if upstream_build else "unknown"
     header = [
         "#!name=CNIP AdBlock + SideStore + MITM",
-        "#!desc=Johnshall rules with IPv4 default/SideStore routes and scoped MITM. Separately enable native Include Route 10.7.0.1/32 and configure SideStore pairing. Keep your CA in a local extended profile when updating remotely.",
+        "#!desc=Johnshall rules with dual-stack default routes and scoped MITM. SideStore requires a working reflection service; routes alone cannot restore loopback removed in newer builds. Keep your CA in a local extended profile.",
         "#!homepage=https://github.com/nikiz24/shadowrocket-sidestore-rules",
         "# Original rules: Moshel / Johnshall, CC BY-SA 4.0.",
         "# Source: " + UPSTREAM,
         "# Upstream build: " + upstream_build,
-        "# Requires a Shadowrocket build with native 10.7.0.1/32 loopback support.",
-        "# REQUIRED: manually enable Shadowrocket Settings > Other > Include Route 10.7.0.1/32.",
+        "# SideStore renewal requires native 10.7.0.1/32 reflection, tested with 2.2.93.",
+        "# Where available, manually enable Shadowrocket Settings > Other > Include Route 10.7.0.1/32.",
+        "# The switch is reported missing in 2.2.94 (3564); adding routes does not replace it.",
         "# Neither profiles nor modules can supply pairing credentials or the native loopback switch.",
-        "# General includes IPv4 default and SideStore routes; it does not enable native loopback.",
+        "# General includes IPv4/IPv6 default and SideStore routes; it does not enable native loopback.",
         "# This file intentionally contains no CA certificate/private key or proxy credentials.",
         "# For MITM with remote updates, extend this profile locally and keep the CA there.",
         "",
@@ -67,7 +68,7 @@ def build(text, *, full_config=False):
     body += ["", "[General]"]
     if full_config:
         body += [
-            "ipv6 = false",
+            "ipv6 = true",
             "prefer-ipv6 = false",
             "bypass-system = true",
             "skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local",

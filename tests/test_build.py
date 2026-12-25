@@ -40,7 +40,7 @@ class BuildTest(unittest.TestCase):
         output = builder.sections(module)
         self.assertEqual(set(output), {"General", "Rule", "URL Rewrite", "MITM"})
         self.assertEqual(builder.active_rules(output["General"]), [
-            "tun-included-routes = 0.0.0.0/0,10.7.0.1/32",
+            "tun-included-routes = 0.0.0.0/0,::/0,10.7.0.1/32",
         ])
         self.assertNotIn("tun-excluded-routes =", module)
         self.assertIn("manually enable Shadowrocket Settings > Other > Include Route 10.7.0.1/32", module)
@@ -52,7 +52,7 @@ class BuildTest(unittest.TestCase):
         ]))
         module, _ = builder.build(text)
         self.assertEqual(builder.active_rules(builder.sections(module)["General"]), [
-            "tun-included-routes = 0.0.0.0/0,10.7.0.1/32",
+            "tun-included-routes = 0.0.0.0/0,::/0,10.7.0.1/32",
         ])
         self.assertNotIn("compatibility-mode =", module)
 
@@ -80,13 +80,16 @@ class BuildTest(unittest.TestCase):
             "dns-server = https://untrusted.example/dns-query",
             "update-url = https://untrusted.example/profile.conf",
             "include = private.conf", "tun-included-routes = 10.7.0.1/32",
-            "compatibility-mode = 5",
+            "compatibility-mode = 5", "ipv6 = false",
         ]))
         config, metadata = builder.build(text, full_config=True)
         output = builder.sections(config)
         self.assertEqual(set(output), {"General", "Rule", "URL Rewrite", "MITM"})
         self.assertIn("update-url = " + builder.CONFIG_URL, output["General"])
-        self.assertIn("tun-included-routes = 0.0.0.0/0,10.7.0.1/32", output["General"])
+        self.assertIn("tun-included-routes = 0.0.0.0/0,::/0,10.7.0.1/32", output["General"])
+        self.assertIn("ipv6 = true", output["General"])
+        self.assertIn("prefer-ipv6 = false", output["General"])
+        self.assertNotIn("ipv6 = false", output["General"])
         self.assertIn("dns-server = system", output["General"])
         self.assertNotIn("untrusted.example", config)
         self.assertNotIn("private.conf", config)

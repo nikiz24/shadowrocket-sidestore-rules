@@ -1,19 +1,20 @@
 #!name=CNIP AdBlock + SideStore + MITM
-#!desc=Johnshall rules with IPv4 default/SideStore routes and scoped MITM. Separately enable native Include Route 10.7.0.1/32 and configure SideStore pairing. Keep your CA in a local extended profile when updating remotely.
+#!desc=Johnshall rules with dual-stack default routes and scoped MITM. SideStore requires a working reflection service; routes alone cannot restore loopback removed in newer builds. Keep your CA in a local extended profile.
 #!homepage=https://github.com/nikiz24/shadowrocket-sidestore-rules
 # Original rules: Moshel / Johnshall, CC BY-SA 4.0.
 # Source: https://raw.githubusercontent.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever/release/sr_cnip_ad.conf
 # Upstream build: UTC 2026-12-24 23:03:09
-# Requires a Shadowrocket build with native 10.7.0.1/32 loopback support.
-# REQUIRED: manually enable Shadowrocket Settings > Other > Include Route 10.7.0.1/32.
+# SideStore renewal requires native 10.7.0.1/32 reflection, tested with 2.2.93.
+# Where available, manually enable Shadowrocket Settings > Other > Include Route 10.7.0.1/32.
+# The switch is reported missing in 2.2.94 (3564); adding routes does not replace it.
 # Neither profiles nor modules can supply pairing credentials or the native loopback switch.
-# General includes IPv4 default and SideStore routes; it does not enable native loopback.
+# General includes IPv4/IPv6 default and SideStore routes; it does not enable native loopback.
 # This file intentionally contains no CA certificate/private key or proxy credentials.
 # For MITM with remote updates, extend this profile locally and keep the CA there.
 
 
 [General]
-tun-included-routes = 0.0.0.0/0,10.7.0.1/32
+tun-included-routes = 0.0.0.0/0,::/0,10.7.0.1/32
 
 [Rule]
 IP-CIDR,10.7.0.1/32,DIRECT,no-resolve

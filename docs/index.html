@@ -22,7 +22,9 @@
 <main>
   <small>SHADOWROCKET · SIDESTORE</small>
   <h1>分流、去广告与续签，<br>一份完整配置。</h1>
-  <p>默认路由、SideStore 续签地址、分流、去广告和 Google CN 重写一起同步更新。直接导入配置，无需单独安装规则模块。</p>
+  <p>IPv4/IPv6 默认路由、SideStore 续签地址、分流、去广告和 Google CN 重写一起同步更新。直接导入配置，无需单独安装规则模块。</p>
+  <p class="note"><strong>最新版续签兼容性：</strong>2.2.94 (3564) 已有原生回环开关消失的报告。添加路由不能替代反射服务；配置可继续用于代理、IPv6 和去广告，最新版续签需要另行验证可用通路。</p>
+  <p class="note">单一 VPN 的候选能力、来源和验证计划见<a href="https://github.com/nikiz24/shadowrocket-sidestore-rules/blob/main/docs/single-vpn.md">研究记录</a>。</p>
   <a class="button" id="install" href="shadowrocket://config/add/https://raw.githubusercontent.com/nikiz24/shadowrocket-sidestore-rules/main/Shadowrocket-SideStore.conf">一键导入完整配置 ↗</a>
   <p class="note">请在 iPhone Safari 打开。下载后选择 Shadowrocket-SideStore.conf → 使用配置。节点需使用你自己的订阅。</p>
   <section>
@@ -30,7 +32,7 @@
     <ol>
       <li>点击上方按钮，下载并使用 <strong>Shadowrocket-SideStore.conf</strong>，全局路由设为“配置”，选择有效节点。</li>
       <li>用过旧规则模块时，先停用 <strong>Shadowrocket-SideStore.sgmodule</strong> 和早期增强模块，原有成功配置保留作备份。</li>
-      <li>为 SideStore 续签：到 Shadowrocket“设置 → 其它”，开启 <strong>Include Route 10.7.0.1/32</strong>。完整配置已内置默认路由参数；使用后断开重连 VPN，续签时连接 Wi-Fi。</li>
+      <li>仍有原生回环开关的版本：到“设置 → 其它”开启 <strong>Include Route 10.7.0.1/32</strong>，重连 VPN，续签时连接 Wi-Fi。若最新版已没有该开关，下述步骤无法凭路由配置单独恢复续签。</li>
       <li>在新版内置 SideStore“Settings → Connection Configuration”中，<strong>关闭 Use Local VPN</strong>，在 <strong>Remote Endpoint → Device IP</strong> 填入 <strong>10.7.0.1</strong>，RemotePair Port 留空，点击 Confirm。此处只切换 SideStore 的连接模式，Shadowrocket 继续连接。</li>
       <li>需要 MITM 时，按下方说明扩展为本地配置后再添加证书，保留证书与规则自动更新。续签本身不依赖 MITM。</li>
     </ol>
@@ -40,9 +42,11 @@
     <h2>内置路由，兼顾 TG 和续签</h2>
     <p>完整配置已包含下面的参数，每日同步上游时也会保留：</p>
     <pre><code>[General]
-tun-included-routes = 0.0.0.0/0,10.7.0.1/32</code></pre>
-    <p>0.0.0.0/0 保留 IPv4 互联网默认路由，10.7.0.1/32 保留续签地址的具体路由。原生 <strong>Include Route 10.7.0.1/32</strong> 开关仍需开启。使用配置后重连 VPN，测试 TG 和续签。</p>
-    <p class="note">2026-11-06 已验证将相同参数写入配置后，TG 与手动续签均成功。新完整配置的首次导入、后台更新和证书保留仍需手机验证。</p>
+ipv6 = true
+prefer-ipv6 = false
+tun-included-routes = 0.0.0.0/0,::/0,10.7.0.1/32</code></pre>
+    <p>0.0.0.0/0 和 ::/0 保留 IPv4、IPv6 默认路由，10.7.0.1/32 保留续签地址。IPv6 已开启，保持不强制优先 IPv6。路由不提供反射能力，仍有原生回环开关的版本需要单独开启。</p>
+    <p class="note">2026-11-06 在 2.2.93 上验证了原 IPv4 默认路由与续签组合。2026-12-25 改为默认启用 IPv6；双栈连通性、最新版续签、后台更新和证书保留仍需手机验证。</p>
   </section>
   <section>
     <h2>MITM 证书留在手机</h2>
